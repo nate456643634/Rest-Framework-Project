@@ -1,35 +1,31 @@
-📝 Todo API on Django REST Framework
+# 📝 Todo API on Django REST Framework
 
-https://img.shields.io/badge/Django-6.0-green
-https://img.shields.io/badge/DRF-3.17-blue
-https://img.shields.io/badge/SQLite-3-brightgreen
-https://img.shields.io/badge/Python-3.13-yellow
-📌 About the Project
+![Django](https://img.shields.io/badge/Django-6.0-green)
+![DRF](https://img.shields.io/badge/DRF-3.17-blue)
+![Python](https://img.shields.io/badge/Python-3.13-yellow)
 
-This is a learning REST API for task management (Todo list), created while studying Django REST Framework. The project demonstrates the core features of DRF: CRUD operations, filtering, search, pagination, and sorting.
+## 📌 About the Project
 
-What I learned while working on this project:
+A learning REST API for task management (Todo list) built to study **Django REST Framework**.
 
-    ✅ Creating Django models and migrations
+### Features:
+- ✅ Full CRUD operations
+- ✅ Filter by completion status
+- ✅ Search by title and description
+- ✅ Sort by any field
+- ✅ Pagination (page-by-page splitting)
+- ✅ Statistics endpoint
 
-    ✅ Configuring serializers to convert data to JSON
+---
 
-    ✅ Using ViewSet for automatic CRUD endpoint generation
+## 🚀 Quick Start
 
-    ✅ Adding filtering, search, and sorting capabilities
+### 1. Clone the repository
+```bash
+git clone https://github.com/nate456643634/Rest-Framework-Project.git
+cd Rest-Framework-Project
 
-    ✅ Configuring pagination for large data lists
-
-    ✅ Working with the DRF web interface for API testing
-
-🚀 Quick Start
-1. Clone the repository
-bash
-
-git clone https://github.com/your_username/todo-drf-api.git
-cd todo-drf-api
-
-2. Create and activate a virtual environment
+2. Create a virtual environment
 
 Windows:
 bash
@@ -48,7 +44,7 @@ bash
 
 pip install -r requirements.txt
 
-4. Apply migrations and run the server
+4. Run migrations and start the server
 bash
 
 python manage.py migrate
@@ -70,49 +66,46 @@ class Task(models.Model):
 
 🔗 API Endpoints
 Method	URL	Description
-GET	/tasks/	Get list of all tasks
+GET	/tasks/	List all tasks
 POST	/tasks/	Create a new task
 GET	/tasks/{id}/	Get task by ID
 PUT	/tasks/{id}/	Fully update a task
 PATCH	/tasks/{id}/	Partially update a task
 DELETE	/tasks/{id}/	Delete a task
-GET	/tasks/stats/	Get task statistics
+GET	/tasks/stats/	Get statistics
 🔍 Filtering, Search & Sorting
-
-All parameters can be combined together!
-📌 Filtering by status
-URL	Returns
+Filter by status
+URL	Result
 /tasks/?complete=true	Only completed tasks
 /tasks/?complete=false	Only incomplete tasks
-🔎 Text search
-URL	Returns
+Search
+URL	Result
 /tasks/?Search=buy	Tasks containing "buy" in title or description
-📊 Sorting
-URL	Returns
+Sorting
+URL	Result
 /tasks/?ordering=title	Sort by title (A → Z)
-/tasks/?ordering=-create_at	Sort by date (newest first)
+/tasks/?ordering=-create_at	Newest first
 /tasks/?ordering=-complete	Completed tasks first
-📄 Pagination (configurable via URL parameters)
-URL	Returns
-/tasks/	First page, 5 tasks
-/tasks/?page=2	Second page
+Pagination
+URL	Result
+/tasks/	Page 1, 5 tasks per page
+/tasks/?page=2	Page 2
 /tasks/?page_size=10	10 tasks per page
-/tasks/?page=2&page_size=20	Second page, 20 tasks
-🎯 Example combined queries
+/tasks/?page=2&page_size=20	Page 2, 20 tasks per page
+Combined queries
 bash
 
-# Incomplete tasks with the word "lesson", sorted by date
+# Incomplete tasks containing "lesson", sorted newest first
 GET /tasks/?complete=false&Search=lesson&ordering=-create_at
 
 # Second page, 10 tasks, only completed
 GET /tasks/?complete=true&page=2&page_size=10
 
-# Search + sorting + pagination
-GET /tasks/?Search=important&ordering=title&page=1&page_size=5
-
 📊 Statistics
 
-The /tasks/stats/ endpoint returns task statistics:
+Request: GET /tasks/stats/
+
+Response:
 json
 
 {
@@ -125,142 +118,48 @@ json
 
     Django 6.0 — Web framework
 
-    Django REST Framework 3.17 — API creation
+    Django REST Framework 3.17 — API development
 
-    SQLite — Database (can be replaced with PostgreSQL)
+    SQLite — Database
 
     Python 3.13 — Programming language
 
 📁 Project Structure
 text
 
-todo-drf-api/
+Rest-Framework-Project/
 ├── MyRestApp/                 # Main application
 │   ├── migrations/            # Database migrations
-│   ├── __init__.py
-│   ├── admin.py               # Admin configuration
 │   ├── models.py              # Task model
-│   ├── serializers.py         # Task serializer
-│   ├── views.py               # TaskViewSet with API logic
-│   ├── pagination.py          # Pagination settings
-│   └── urls.py                # App URLs
-├── RestFrameworkProject/      # Project settings
-│   ├── settings.py            # Django configuration
-│   ├── urls.py                # Main URLs
-│   └── wsgi.py
-├── manage.py                  # Management script
-├── requirements.txt           # Project dependencies
-└── db.sqlite3                 # Database (auto-generated)
+│   ├── serializers.py         # Serializer
+│   ├── views.py               # API logic
+│   └── pagination.py          # Pagination settings
+├── RestFrameworkProject/      # Django settings
+│   ├── settings.py
+│   └── urls.py
+├── manage.py
+├── requirements.txt
+└── README.md
 
-🧪 Example Requests
-Create a task (POST /tasks/)
-
-Request body:
-json
-
-{
-    "title": "Learn Django REST Framework",
-    "description": "Understand serializers and ViewSet",
-    "complete": false
-}
-
-Response:
-json
-
-{
-    "id": 1,
-    "title": "Learn Django REST Framework",
-    "description": "Understand serializers and ViewSet",
-    "complete": false,
-    "create_at": "2026-06-15T14:30:00Z"
-}
-
-Update a task (PUT /tasks/1/)
-json
-
-{
-    "title": "Master DRF completely",
-    "description": "Including filtering and pagination",
-    "complete": true
-}
-
-Delete a task (DELETE /tasks/1/)
-bash
-
-DELETE /tasks/1/
-# Response: 204 No Content
-
-📦 requirements.txt
-text
-
-Django==6.0.6
-djangorestframework==3.17.1
-
-🎓 What I learned in this project
+🎓 What I Learned
 Topic	What I understood
-Models	How to describe data structure, field types, relationships
+Models	How to describe data structure
 Migrations	How Django tracks database changes
-Serializers	How to convert Python objects to JSON and back
-ViewSet	How to create 5 CRUD endpoints with one line of code
-Filtering	How to add URL parameters for data filtering
-Search	How to search text using icontains and Q objects
-Sorting	How to change the order using order_by
-Pagination	How to split large lists into pages
-@action	How to add custom endpoints (like /stats/)
-🔮 Future Improvements
+Serializers	How to convert Python objects to JSON
+ViewSet	5 CRUD endpoints with one line of code
+Filtering	URL parameters like ?complete=true
+Search	icontains and Q objects
+Sorting	order_by with - for descending
+Pagination	Splitting large lists into pages
+@action	Creating custom endpoints like /stats/
+📄 License
 
-    Add authentication (JWT or Session)
+Educational project. Free to use for learning Django REST Framework.
+👨‍💻 Author
 
-    Allow users to create their own tasks
+Learning project for studying Django REST Framework
 
-    Add a "deadline" field with date filtering
+GitHub: nate456643634
+⭐ If this project helped you
 
-    Write tests for the API
-
-    Switch from SQLite to PostgreSQL
-
-    Add documentation with drf-spectacular (Swagger)
-
-📝 License
-
-This project was created for educational purposes. Free to use for learning Django REST Framework.
-🙏 Acknowledgments
-
-Thanks to the Django REST Framework community for excellent documentation and to everyone helping beginners understand web development!
-📞 Contact
-
-GitHub • Telegram • Email
-⭐ If this project was helpful
-
-Give it a star ⭐ on GitHub — it will help others find this repository!
-🔧 How to add this README to your repository
-
-    Create a README.md file in your project root
-
-    Copy the text above
-
-    Replace your_username with your actual GitHub username
-
-    Replace the contact information with yours (if you want)
-
-    Save the file
-
-    Run the following commands:
-
-bash
-
-git add README.md
-git commit -m "Added project description"
-git push origin main
-
-Do you want to add anything else to the description? For example:
-
-    Screenshots of the DRF interface
-
-    Video demonstration of the API
-
-    Star badge
-
-    Link to a deployed project (on PythonAnywhere or Render)
-
-Let me know, and I'll help you expand it! 🚀
+Give it a star ⭐ on GitHub!
